@@ -1,0 +1,54 @@
+.instagram{
+    padding:120px 0;
+    background:#fff;
+}
+
+.instagram-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.instagram-title h2{
+    font-size:48px;
+    font-family:"Roboto Slab", serif;
+    font-weight:600;
+    color:#1E2832;
+    margin-bottom:20px;
+}
+
+.instagram-title p{
+    width:620px;
+    max-width:100%;
+    margin:auto;
+    color:#7A7A7A;
+    font-size:16px;
+    line-height:28px;
+}
+
+.instagram-gallery{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:20px;
+    align-items:end;
+}
+
+.instagram-gallery img{
+    width:100%;
+    display:block;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.instagram-gallery img:hover{
+    transform:translateY(-10px);
+}
+
+.instagram-gallery img:nth-child(2),
+.instagram-gallery img:nth-child(6){
+    transform:translateY(-40px);
+}
+
+.instagram-gallery img:nth-child(2):hover,
+.instagram-gallery img:nth-child(6):hover{
+    transform:translateY(-50px);
+}

@@ -1,0 +1,39 @@
+.sale-text{
+    font-size:90px;
+    font-weight:800;
+    color:transparent;
+    -webkit-text-stroke:2px #ddd;
+    letter-spacing:4px;
+    line-height:1;
+}
+
+.cart-btn{
+    position:absolute;
+    bottom:35px;
+    left:500px;
+    width:48px;
+    height:40px;
+    z-index:1;      
+}
+
+.arrow-btn{
+    position:absolute;
+    bottom:35px;
+    left:600px;
+    width:48px;
+    height:48px;
+    z-index:3;
+}
+
+.hero-card{
+    height:500px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    background:#f7f7f7;
+}
+
+.hero-img{
+    max-height:460px;
+    object-fit:contain;
+}

@@ -1,0 +1,318 @@
+/* =========================================
+   TESTIMONIALS
+========================================= */
+
+.testimonials {
+    padding: 120px 0;
+    background: #fafafa;
+  }
+  
+  .testimonial-heading {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .testimonial-heading h2 {
+    font-size: 42px;
+    font-family: "Roboto Slab", serif;
+    font-weight: 600;
+    color: #1e2832;
+    margin-bottom: 16px;
+  }
+  
+  .testimonial-heading p {
+    color: #8d8d8d;
+    font-size: 16px;
+  }
+  
+  
+  /* =========================================
+     TESTIMONIAL CARD
+  ========================================= */
+  
+  .testimonial-card {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 330px;
+    margin: 0 auto;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  
+  /* Small customer image */
+  
+  .customer-small {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    position: absolute;
+    left: -30px;
+    top: 90px;
+  }
+  
+  
+  /* Main customer image */
+  
+  .customer-large {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    margin-left: 130px;
+  }
+  
+  
+  /* Testimonial text */
+  
+  .testimonial-content {
+    width: 330px;
+    margin-left: 45px;
+  }
+  
+  .testimonial-content p {
+    font-size: 17px;
+    line-height: 30px;
+    color: #555;
+  }
+  
+  .stars {
+    color: #ffb400;
+    font-size: 20px;
+    margin: 20px 0;
+  }
+  
+  .line {
+    width: 120px;
+    height: 1px;
+    background: #d7d7d7;
+    margin-bottom: 22px;
+  }
+  
+  .testimonial-content h3 {
+    font-size: 36px;
+    font-family: "Roboto Slab", serif;
+    color: #1e2832;
+    margin-bottom: 8px;
+  }
+  
+  .testimonial-content span {
+    font-size: 16px;
+    color: #8d8d8d;
+  }
+  
+  
+  /* =========================================
+     NEXT TESTIMONIAL
+  ========================================= */
+  
+  .next-card {
+    width: 300px;
+    min-height: 330px;
+    margin-left: 50px;
+    padding: 70px 35px;
+    background: #fafafa;
+    opacity: 0.35;
+  }
+  
+  .next-card p {
+    font-size: 16px;
+    line-height: 28px;
+    color: #555;
+  }
+  
+  .next-card h3 {
+    font-size: 34px;
+    font-family: "Roboto Slab", serif;
+    color: #1e2832;
+    margin-bottom: 8px;
+  }
+  
+  .next-card span {
+    color: #8d8d8d;
+  }
+  
+  
+  /* =========================================
+     TABLET
+  ========================================= */
+  
+  @media (max-width: 991.98px) {
+  
+    .testimonials {
+      padding: 90px 0;
+    }
+  
+    .testimonial-heading h2 {
+      font-size: 36px;
+    }
+  
+    .testimonial-card {
+      min-height: 300px;
+    }
+  
+    .customer-small {
+      width: 110px;
+      height: 110px;
+      left: -30px;
+      top: 95px;
+    }
+  
+    .customer-large {
+      width: 210px;
+      height: 210px;
+      margin-left: 80px;
+    }
+  
+    .testimonial-content {
+      width: 300px;
+      margin-left: 30px;
+    }
+  
+    .testimonial-content p {
+      font-size: 15px;
+      line-height: 26px;
+    }
+  
+    .testimonial-content h3 {
+      font-size: 30px;
+    }
+  
+    .next-card {
+      width: 250px;
+      margin-left: 25px;
+      padding: 55px 25px;
+    }
+  
+    .next-card h3 {
+      font-size: 28px;
+    }
+  }
+  
+  
+  /* =========================================
+     MOBILE
+  ========================================= */
+  
+  @media (max-width: 767.98px) {
+  
+    .testimonials {
+      padding: 70px 20px;
+    }
+  
+    .testimonial-heading {
+      margin-bottom: 40px;
+    }
+  
+    .testimonial-heading h2 {
+      font-size: 30px;
+    }
+  
+    .testimonial-heading p {
+      font-size: 14px;
+      line-height: 24px;
+    }
+  
+    .testimonial-card {
+      min-height: auto;
+      padding: 30px 20px;
+      display: block;
+      text-align: center;
+    }
+  
+    /* Hide the decorative small image */
+    .customer-small {
+      display: none;
+    }
+  
+    .customer-large {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 25px;
+      display: block;
+    }
+  
+    .testimonial-content {
+      width: 100%;
+      margin: 0;
+    }
+  
+    .testimonial-content p {
+      font-size: 15px;
+      line-height: 26px;
+    }
+  
+    .stars {
+      margin: 15px 0;
+    }
+  
+    .line {
+      margin: 0 auto 20px;
+    }
+  
+    .testimonial-content h3 {
+      font-size: 28px;
+    }
+  
+    .testimonial-content span {
+      font-size: 14px;
+    }
+  
+    /* Next card goes below */
+    .next-card {
+      width: 100%;
+      min-height: auto;
+      margin: 20px 0 0;
+      padding: 40px 25px;
+      text-align: center;
+    }
+  
+    .next-card h3 {
+      font-size: 28px;
+    }
+  
+    .next-card p {
+      font-size: 14px;
+      line-height: 25px;
+    }
+  }
+  
+  
+  /* =========================================
+     SMALL PHONES
+  ========================================= */
+  
+  @media (max-width: 575.98px) {
+  
+    .testimonials {
+      padding: 60px 15px;
+    }
+  
+    .testimonial-heading h2 {
+      font-size: 27px;
+    }
+  
+    .testimonial-card {
+      padding: 25px 15px;
+    }
+  
+    .customer-large {
+      width: 150px;
+      height: 150px;
+    }
+  
+    .testimonial-content h3 {
+      font-size: 25px;
+    }
+  
+    .testimonial-content p {
+      font-size: 14px;
+      line-height: 24px;
+    }
+  
+    .next-card {
+      padding: 30px 20px;
+    }
+  }
