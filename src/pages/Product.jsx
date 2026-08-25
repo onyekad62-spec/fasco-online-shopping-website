@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import MiniCart from "../components/MiniCart";
 import "./Product.css";
@@ -22,8 +22,8 @@ import slide4 from "../assets/slide4.png";
 import slide5 from "../assets/slide5.png";
 import slide6 from "../assets/slide6.png";
 import slide7 from "../assets/slide7.png";
-
 import shop6 from "../assets/shop6.png";
+
 import card from "../assets/card.png";
 import slider from "../assets/slider.png";
 
@@ -34,49 +34,165 @@ import image2 from "../assets/image (2).png";
 import leftman from "../assets/leftman.png";
 import rightgirl from "../assets/rightgirl.png";
 
+/* =====================================================
+   PRODUCTS
+   No productsData.js required.
+===================================================== */
+
+const products = [
+  {
+    id: 1,
+    name: "Denim Jacket",
+    price: 39,
+    oldPrice: 60,
+    image: shop6,
+  },
+  {
+    id: 2,
+    name: "Classic Fashion",
+    price: 45,
+    oldPrice: 65,
+    image: slide1,
+  },
+  {
+    id: 3,
+    name: "Casual Outfit",
+    price: 49,
+    oldPrice: 70,
+    image: slide3,
+  },
+  {
+    id: 4,
+    name: "Modern Jacket",
+    price: 55,
+    oldPrice: 80,
+    image: slide4,
+  },
+  {
+    id: 5,
+    name: "Elegant Style",
+    price: 42,
+    oldPrice: 60,
+    image: slide5,
+  },
+  {
+    id: 6,
+    name: "Street Fashion",
+    price: 50,
+    oldPrice: 75,
+    image: slide6,
+  },
+  {
+    id: 7,
+    name: "Premium Outfit",
+    price: 59,
+    oldPrice: 85,
+    image: slide7,
+  },
+];
+
 function Product() {
   const { id } = useParams();
 
-  // ========================================
-  // MINI CART
-  // ========================================
+  /* =====================================================
+     FIND PRODUCT
+  ===================================================== */
+
+  const product = products.find(
+    (item) => item.id === Number(id)
+  );
+
+  /* =====================================================
+     MINI CART
+  ===================================================== */
 
   const [cartOpen, setCartOpen] = useState(false);
   const [cartProduct, setCartProduct] = useState(null);
 
-  // ========================================
-  // PRODUCT IMAGES
-  // ========================================
-
-  const productImages = [
-    slide1,
-    shop6,
-    slide3,
-    slide4,
-    slide5,
-    slide6,
-    slide7,
-  ];
-
-  const [activeImage, setActiveImage] = useState(shop6);
-
-  // ========================================
-  // PRODUCT OPTIONS
-  // ========================================
+  /* =====================================================
+     PRODUCT OPTIONS
+  ===================================================== */
 
   const [selectedSize, setSelectedSize] = useState("M");
-
   const [selectedColor, setSelectedColor] =
     useState("#8eb9d1");
-
   const [quantity, setQuantity] = useState(1);
+  const [isFavorite, setIsFavorite] = useState(false);
 
-  const [isFavorite, setIsFavorite] =
-    useState(false);
+  /* =====================================================
+     PRODUCT IMAGE
+  ===================================================== */
 
-  // ========================================
-  // QUANTITY
-  // ========================================
+  const productImages = product
+    ? [
+        product.image,
+        slide1,
+        slide3,
+        slide4,
+        slide5,
+        slide6,
+        slide7,
+      ]
+    : [];
+
+  const [activeImage, setActiveImage] = useState(
+    product ? product.image : null
+  );
+
+  /* =====================================================
+     SALE COUNTDOWN
+
+     Starts at:
+     00 Days : 05 Hours : 59 Minutes : 47 Seconds
+
+     It decreases every second.
+  ===================================================== */
+
+  const [saleTime, setSaleTime] = useState(
+    5 * 60 * 60 + 59 * 60 + 47
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSaleTime((previousTime) => {
+        if (previousTime <= 0) {
+          return 0;
+        }
+
+        return previousTime - 1;
+      });
+    }, 1000);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  /* =====================================================
+     FORMAT COUNTDOWN
+  ===================================================== */
+
+  const days = Math.floor(
+    saleTime / (24 * 60 * 60)
+  );
+
+  const hours = Math.floor(
+    (saleTime % (24 * 60 * 60)) / (60 * 60)
+  );
+
+  const minutes = Math.floor(
+    (saleTime % (60 * 60)) / 60
+  );
+
+  const seconds = saleTime % 60;
+
+  const formatNumber = (number) => {
+    return String(number).padStart(2, "0");
+  };
+
+  /* =====================================================
+     QUANTITY
+  ===================================================== */
 
   const increaseQuantity = () => {
     setQuantity((previous) => previous + 1);
@@ -88,48 +204,79 @@ function Product() {
     );
   };
 
-  // ========================================
-  // ADD TO CART
-  // ========================================
+  /* =====================================================
+     ADD TO CART
+  ===================================================== */
 
   const handleAddToCart = () => {
-    const product = {
-      name: "Denim Jacket",
-      price: 39,
-      image: shop6,
-      color: "Red",
+    if (!product) return;
+
+    const cartItem = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      color: selectedColor,
       size: selectedSize,
       quantity: quantity,
     };
 
-    setCartProduct(product);
+    setCartProduct(cartItem);
     setCartOpen(true);
 
-    // Save product to localStorage
     localStorage.setItem(
       "fascoCartProduct",
-      JSON.stringify(product)
+      JSON.stringify(cartItem)
     );
   };
 
-  // ========================================
-  // CLOSE MINI CART
-  // ========================================
+  /* =====================================================
+     PRODUCT NOT FOUND
+  ===================================================== */
 
-  const handleCloseCart = () => {
-    setCartOpen(false);
-  };
+  if (!product) {
+    return (
+      <main className="product-page">
+        <header className="shop-navbar">
+          <div className="shop-navbar-logo">
+            FASCO
+          </div>
 
-  // ========================================
-  // RETURN
-  // ========================================
+          <nav className="shop-navbar-links">
+            <Link to="/">Home</Link>
+            <Link to="/shop">Shop</Link>
+            <Link to="/products">Products</Link>
+          </nav>
+        </header>
+
+        <div className="container text-center py-5">
+          <h1>Product Not Found</h1>
+
+          <p>
+            Sorry, this product does not exist.
+          </p>
+
+          <Link
+            to="/shop"
+            className="btn btn-dark px-5 py-3"
+          >
+            Back to Shop
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  /* =====================================================
+     RETURN
+  ===================================================== */
 
   return (
     <main className="product-page">
 
-      {/* ====================================
+      {/* =================================================
           NAVBAR
-      ==================================== */}
+      ================================================= */}
 
       <header className="shop-navbar">
 
@@ -162,8 +309,6 @@ function Product() {
           </a>
 
         </nav>
-
-        {/* RIGHT ICONS */}
 
         <div className="shop-navbar-icons">
 
@@ -228,7 +373,7 @@ function Product() {
                 : ""
             }
             onClick={() =>
-              setIsFavorite(!isFavorite)
+              setIsFavorite((previous) => !previous)
             }
           >
             <FaHeart />
@@ -256,13 +401,11 @@ function Product() {
           </button>
 
         </div>
-
       </header>
 
-
-      {/* ====================================
+      {/* =================================================
           BREADCRUMB
-      ==================================== */}
+      ================================================= */}
 
       <div className="container py-4">
 
@@ -281,25 +424,24 @@ function Product() {
           <span>/</span>
 
           <span>
-            Denim Jacket
+            {product.name}
           </span>
 
         </div>
 
       </div>
 
-
-      {/* ====================================
+      {/* =================================================
           PRODUCT SECTION
-      ==================================== */}
+      ================================================= */}
 
       <section className="container product-section">
 
         <div className="row g-5">
 
-          {/* ==================================
+          {/* =================================================
               LEFT SIDE
-          ================================== */}
+          ================================================= */}
 
           <div className="col-lg-6">
 
@@ -311,7 +453,6 @@ function Product() {
 
                 {productImages.map(
                   (productImage, index) => (
-
                     <button
                       type="button"
                       key={`${productImage}-${index}`}
@@ -323,34 +464,29 @@ function Product() {
                       onClick={() =>
                         setActiveImage(productImage)
                       }
-                      aria-label={`View product image ${
+                      aria-label={`View image ${
                         index + 1
                       }`}
                     >
-
                       <img
                         src={productImage}
-                        alt={`Denim Jacket ${
+                        alt={`${product.name} ${
                           index + 1
                         }`}
                       />
-
                     </button>
-
                   )
                 )}
 
               </div>
 
-
-              {/* LARGE IMAGE */}
+              {/* MAIN IMAGE */}
 
               <div className="product-main-image">
 
                 <img
-                  key={activeImage}
                   src={activeImage}
-                  alt="Denim Jacket"
+                  alt={product.name}
                   className="product-main-photo"
                 />
 
@@ -360,10 +496,9 @@ function Product() {
 
           </div>
 
-
-          {/* ==================================
+          {/* =================================================
               RIGHT SIDE
-          ================================== */}
+          ================================================= */}
 
           <div className="col-lg-6">
 
@@ -375,13 +510,12 @@ function Product() {
                 FASCO
               </p>
 
-
               {/* TITLE */}
 
               <div className="product-title-row">
 
                 <h1>
-                  Denim Jacket
+                  {product.name}
                 </h1>
 
                 <button
@@ -391,29 +525,26 @@ function Product() {
                       ? "favorite-active"
                       : ""
                   }`}
-                  aria-label="Add to wishlist"
                   onClick={() =>
-                    setIsFavorite(!isFavorite)
+                    setIsFavorite((previous) => !previous)
                   }
+                  aria-label="Add to wishlist"
                 >
                   <FaHeart />
                 </button>
 
               </div>
 
-
               {/* RATING */}
 
               <div className="product-rating-row">
 
                 <div className="product-rating">
-
                   <FaStar />
                   <FaStar />
                   <FaStar />
                   <FaStar />
                   <FaStar />
-
                 </div>
 
                 <span>
@@ -422,25 +553,23 @@ function Product() {
 
               </div>
 
-
               {/* PRICE */}
 
               <div className="product-price-row">
 
                 <span className="product-current-price">
-                  $39.00
+                  ${product.price.toFixed(2)}
                 </span>
 
                 <del>
-                  $60.00
+                  ${product.oldPrice.toFixed(2)}
                 </del>
 
                 <span className="sale-badge">
-                  SAVE 35%
+                  SALE
                 </span>
 
               </div>
-
 
               {/* VIEWERS */}
 
@@ -454,8 +583,9 @@ function Product() {
 
               </div>
 
-
-              {/* SALE */}
+              {/* =================================================
+                  COUNTDOWN
+              ================================================= */}
 
               <div className="product-sale-box">
 
@@ -465,24 +595,31 @@ function Product() {
 
                 <div className="sale-countdown">
 
-                  <strong>00</strong>
+                  <strong>
+                    {formatNumber(days)}
+                  </strong>
 
                   <span>:</span>
 
-                  <strong>05</strong>
+                  <strong>
+                    {formatNumber(hours)}
+                  </strong>
 
                   <span>:</span>
 
-                  <strong>59</strong>
+                  <strong>
+                    {formatNumber(minutes)}
+                  </strong>
 
                   <span>:</span>
 
-                  <strong>47</strong>
+                  <strong>
+                    {formatNumber(seconds)}
+                  </strong>
 
                 </div>
 
               </div>
-
 
               {/* STOCK */}
 
@@ -492,14 +629,11 @@ function Product() {
 
                 <p>
                   Only{" "}
-                  <strong>
-                    9 item(s)
-                  </strong>{" "}
+                  <strong>9 item(s)</strong>{" "}
                   left in stock
                 </p>
 
               </div>
-
 
               {/* SIZE */}
 
@@ -542,13 +676,12 @@ function Product() {
 
               </div>
 
-
               {/* COLOR */}
 
               <div className="product-option">
 
                 <h5>
-                  Color: Red
+                  Color
                 </h5>
 
                 <div className="product-color-options">
@@ -582,14 +715,11 @@ function Product() {
 
               </div>
 
-
-              {/* ==================================
+              {/* =================================================
                   QUANTITY + ADD TO CART
-              ================================== */}
+              ================================================= */}
 
               <div className="product-buy-row">
-
-                {/* QUANTITY */}
 
                 <div className="quantity-control">
 
@@ -615,9 +745,6 @@ function Product() {
 
                 </div>
 
-
-                {/* ADD TO CART */}
-
                 <button
                   type="button"
                   className="add-to-cart-button"
@@ -628,10 +755,7 @@ function Product() {
 
               </div>
 
-
-              {/* ==================================
-                  DELIVERY INFORMATION
-              ================================== */}
+              {/* DELIVERY */}
 
               <div className="product-info-links">
 
@@ -661,10 +785,7 @@ function Product() {
 
               </div>
 
-
-              {/* ==================================
-                  PAYMENT
-              ================================== */}
+              {/* PAYMENT */}
 
               <div className="secure-checkout">
 
@@ -680,10 +801,7 @@ function Product() {
 
               </div>
 
-
-              {/* ==================================
-                  ACTIONS
-              ================================== */}
+              {/* ACTIONS */}
 
               <div className="product-actions">
 
@@ -711,10 +829,9 @@ function Product() {
 
       </section>
 
-
-      {/* ====================================
+      {/* =================================================
           BACK TO SHOP
-      ==================================== */}
+      ================================================= */}
 
       <div className="container text-center py-5">
 
@@ -727,25 +844,23 @@ function Product() {
 
       </div>
 
-
-      {/* ====================================
-          PEAKY BLINDERS
-      ==================================== */}
+      {/* =================================================
+          PEAKY BLINDERS / PROMOTION
+      ================================================= */}
 
       <section className="peaky-section">
 
         <img
           src={slider}
-          alt="Peaky Blinders"
+          alt="Fashion promotion"
           className="peaky-full-image"
         />
 
       </section>
 
-
-      {/* ====================================
+      {/* =================================================
           FEATURES
-      ==================================== */}
+      ================================================= */}
 
       <section className="features-section">
 
@@ -756,7 +871,6 @@ function Product() {
             <FaAward className="feature-icon" />
 
             <div>
-
               <h5>
                 High Quality
               </h5>
@@ -764,18 +878,15 @@ function Product() {
               <p>
                 Crafted from top materials
               </p>
-
             </div>
 
           </div>
-
 
           <div className="feature-box">
 
             <FaShieldAlt className="feature-icon" />
 
             <div>
-
               <h5>
                 Warranty Protection
               </h5>
@@ -783,18 +894,15 @@ function Product() {
               <p>
                 Over 2 years
               </p>
-
             </div>
 
           </div>
-
 
           <div className="feature-box">
 
             <FaShippingFast className="feature-icon" />
 
             <div>
-
               <h5>
                 Free Shipping
               </h5>
@@ -802,18 +910,15 @@ function Product() {
               <p>
                 Order over $150
               </p>
-
             </div>
 
           </div>
-
 
           <div className="feature-box">
 
             <FaHeadset className="feature-icon" />
 
             <div>
-
               <h5>
                 24 / 7 Support
               </h5>
@@ -821,7 +926,6 @@ function Product() {
               <p>
                 Dedicated support
               </p>
-
             </div>
 
           </div>
@@ -830,10 +934,9 @@ function Product() {
 
       </section>
 
-
-      {/* ====================================
+      {/* =================================================
           DEALS
-      ==================================== */}
+      ================================================= */}
 
       <section className="deals">
 
@@ -844,8 +947,10 @@ function Product() {
           </h2>
 
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Scelerisque duis ultrices sollicitudin aliquam sem.
+            Lorem ipsum dolor sit amet,
+            consectetur adipiscing elit.
+            Scelerisque duis ultrices
+            sollicitudin aliquam sem.
           </p>
 
           <button
@@ -885,27 +990,26 @@ function Product() {
 
         </div>
 
-
         <div className="deals-images">
 
           <div className="deals-card first-card">
             <img
               src={image}
-              alt="Girl 1"
+              alt="Fashion"
             />
           </div>
 
           <div className="deals-card second-card">
             <img
               src={image1}
-              alt="Girl 2"
+              alt="Fashion"
             />
           </div>
 
           <div className="deals-card third-card">
             <img
               src={image2}
-              alt="Girl 3"
+              alt="Fashion"
             />
           </div>
 
@@ -913,10 +1017,9 @@ function Product() {
 
       </section>
 
-
-      {/* ====================================
+      {/* =================================================
           NEWSLETTER
-      ==================================== */}
+      ================================================= */}
 
       <section className="newsletter">
 
@@ -936,7 +1039,6 @@ function Product() {
 
             </div>
 
-
             {/* CONTENT */}
 
             <div className="col-12 col-md-6 order-1 order-md-2">
@@ -948,11 +1050,18 @@ function Product() {
                 </h2>
 
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Scelerisque duis ultrices sollicitudin aliquam sem.
+                  Lorem ipsum dolor sit amet,
+                  consectetur adipiscing elit.
+                  Scelerisque duis ultrices
+                  sollicitudin aliquam sem.
                 </p>
 
-                <form className="newsletter-form">
+                <form
+                  className="newsletter-form"
+                  onSubmit={(event) =>
+                    event.preventDefault()
+                  }
+                >
 
                   <input
                     type="email"
@@ -968,7 +1077,6 @@ function Product() {
               </div>
 
             </div>
-
 
             {/* RIGHT IMAGE */}
 
@@ -988,10 +1096,9 @@ function Product() {
 
       </section>
 
-
-      {/* ====================================
+      {/* =================================================
           FOOTER
-      ==================================== */}
+      ================================================= */}
 
       <footer className="fasco-footer">
 
@@ -1033,11 +1140,11 @@ function Product() {
 
           </div>
 
-
           <div className="footer-bottom">
 
             <p>
-              Copyright © 2024 FASCO. All Rights Reserved.
+              Copyright © 2024 FASCO.
+              All Rights Reserved.
             </p>
 
           </div>
@@ -1046,14 +1153,13 @@ function Product() {
 
       </footer>
 
-
-      {/* ====================================
+      {/* =================================================
           MINI CART
-      ==================================== */}
+      ================================================= */}
 
       <MiniCart
         isOpen={cartOpen}
-        onClose={handleCloseCart}
+        onClose={() => setCartOpen(false)}
         product={cartProduct}
         quantity={quantity}
         setQuantity={setQuantity}

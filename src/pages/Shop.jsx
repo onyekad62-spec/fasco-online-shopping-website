@@ -14,7 +14,10 @@ import {
   FaHeadset,
 } from "react-icons/fa";
 
-// Product images
+// =====================================================
+// PRODUCT IMAGES
+// =====================================================
+
 import shop1 from "../assets/shop1.png";
 import shop2 from "../assets/shop2.png";
 import shop3 from "../assets/shop3.png";
@@ -25,10 +28,12 @@ import shop7 from "../assets/shop7.png";
 import shop8 from "../assets/shop8.png";
 import shop9 from "../assets/shop9.png";
 
-// Peaky Blinders
+// =====================================================
+// OTHER IMAGES
+// =====================================================
+
 import slider from "../assets/slider.png";
 
-// Instagram
 import insta1 from "../assets/insta1.png";
 import insta2 from "../assets/insta2.png";
 import insta3 from "../assets/insta3.png";
@@ -37,14 +42,12 @@ import insta5 from "../assets/insta5.png";
 import insta6 from "../assets/insta6.png";
 import insta7 from "../assets/insta7.png";
 
-// Newsletter
 import leftman from "../assets/leftman.png";
 import rightgirl from "../assets/rightgirl.png";
 
-
-/* =========================================================
-   PRODUCTS
-========================================================= */
+// =====================================================
+// PRODUCTS
+// =====================================================
 
 const products = [
   {
@@ -140,10 +143,9 @@ const products = [
   },
 ];
 
-
-/* =========================================================
-   FILTER DATA
-========================================================= */
+// =====================================================
+// FILTER DATA
+// =====================================================
 
 const colorFilters = [
   "#e76f61",
@@ -198,10 +200,9 @@ const tags = [
   "Beachwear",
 ];
 
-
-/* =========================================================
-   SHOP COMPONENT
-========================================================= */
+// =====================================================
+// SHOP COMPONENT
+// =====================================================
 
 function Shop() {
   const [selectedSize, setSelectedSize] = useState("");
@@ -209,13 +210,18 @@ function Shop() {
   const [selectedPrice, setSelectedPrice] = useState("");
   const [selectedCollection, setSelectedCollection] = useState("");
   const [selectedTag, setSelectedTag] = useState("");
-  const [selectedProductColors, setSelectedProductColors] = useState({});
+
+  const [selectedProductColors, setSelectedProductColors] =
+    useState({});
+
+  const [favoriteProducts, setFavoriteProducts] =
+    useState([]);
+
   const [viewMode, setViewMode] = useState("grid");
 
-
-  /* =========================================================
-     PRODUCT COLOR
-  ========================================================= */
+  // ===================================================
+  // PRODUCT COLOR
+  // ===================================================
 
   const handleProductColor = (productId, colorIndex) => {
     setSelectedProductColors((previous) => ({
@@ -224,10 +230,23 @@ function Shop() {
     }));
   };
 
+  // ===================================================
+  // FAVORITES
+  // ===================================================
 
-  /* =========================================================
-     FILTER PRODUCTS
-  ========================================================= */
+  const toggleFavorite = (productId) => {
+    setFavoriteProducts((previous) => {
+      if (previous.includes(productId)) {
+        return previous.filter((id) => id !== productId);
+      }
+
+      return [...previous, productId];
+    });
+  };
+
+  // ===================================================
+  // FILTER PRODUCTS
+  // ===================================================
 
   const filteredProducts = products.filter((product) => {
     const matchesSize =
@@ -286,10 +305,9 @@ function Shop() {
     );
   });
 
-
-  /* =========================================================
-     CLEAR FILTERS
-  ========================================================= */
+  // ===================================================
+  // CLEAR FILTERS
+  // ===================================================
 
   const clearFilters = () => {
     setSelectedSize("");
@@ -299,13 +317,23 @@ function Shop() {
     setSelectedTag("");
   };
 
+  const hasFilters =
+    selectedSize ||
+    selectedColor ||
+    selectedPrice ||
+    selectedCollection ||
+    selectedTag;
+
+  // ===================================================
+  // RETURN
+  // ===================================================
 
   return (
     <main className="shop-page">
 
-      {/* =====================================================
+      {/* =================================================
           NAVBAR
-      ===================================================== */}
+      ================================================= */}
 
       <header className="shop-navbar">
 
@@ -342,12 +370,11 @@ function Shop() {
 
         </nav>
 
-
         {/* NAVBAR ICONS */}
 
         <div className="shop-navbar-icons">
 
-          {/* Search */}
+          {/* SEARCH */}
 
           <button
             type="button"
@@ -371,8 +398,7 @@ function Shop() {
             </svg>
           </button>
 
-
-          {/* Account */}
+          {/* ACCOUNT */}
 
           <button
             type="button"
@@ -396,27 +422,16 @@ function Shop() {
             </svg>
           </button>
 
-
-          {/* Favorites */}
+          {/* FAVORITES */}
 
           <button
             type="button"
             aria-label="Favorites"
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            >
-              <path d="M12 3.5l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3.5z" />
-            </svg>
+            <FaHeart />
           </button>
 
-
-          {/* Shopping Bag */}
+          {/* SHOPPING BAG */}
 
           <button
             type="button"
@@ -431,19 +446,16 @@ function Shop() {
               strokeWidth="1.7"
             >
               <path d="M5 8h14l-1 12H6L5 8z" />
-
               <path d="M9 8a3 3 0 0 1 6 0" />
             </svg>
           </button>
 
         </div>
-
       </header>
 
-
-      {/* =====================================================
+      {/* =================================================
           PAGE HEADING
-      ===================================================== */}
+      ================================================= */}
 
       <section className="shop-heading">
 
@@ -453,13 +465,11 @@ function Shop() {
 
         <div className="shop-breadcrumb">
 
-          <span>
+          <Link to="/">
             Home
-          </span>
+          </Link>
 
-          <span>
-            /
-          </span>
+          <span>/</span>
 
           <span>
             Fashion
@@ -469,15 +479,15 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           SHOP CONTENT
-      ===================================================== */}
+      ================================================= */}
 
       <section className="shop-content">
 
-
-        {/* FILTER SIDEBAR */}
+        {/* =================================================
+            FILTER SIDEBAR
+        ================================================= */}
 
         <aside className="shop-filters">
 
@@ -487,12 +497,7 @@ function Shop() {
               Filters
             </h2>
 
-            {(selectedSize ||
-              selectedColor ||
-              selectedPrice ||
-              selectedCollection ||
-              selectedTag) && (
-
+            {hasFilters && (
               <button
                 type="button"
                 className="clear-filter"
@@ -500,11 +505,9 @@ function Shop() {
               >
                 Clear
               </button>
-
             )}
 
           </div>
-
 
           {/* SIZE */}
 
@@ -518,15 +521,14 @@ function Shop() {
 
               {["S", "M", "L", "XL"].map(
                 (size) => (
-
                   <button
                     type="button"
                     key={size}
-                    className={`size-button ${
+                    className={
                       selectedSize === size
-                        ? "active"
-                        : ""
-                    }`}
+                        ? "size-button active"
+                        : "size-button"
+                    }
                     onClick={() =>
                       setSelectedSize(
                         selectedSize === size
@@ -537,14 +539,12 @@ function Shop() {
                   >
                     {size}
                   </button>
-
                 )
               )}
 
             </div>
 
           </div>
-
 
           {/* COLORS */}
 
@@ -558,16 +558,15 @@ function Shop() {
 
               {colorFilters.map(
                 (color) => (
-
                   <button
                     type="button"
                     key={color}
                     aria-label={`Filter by ${color}`}
-                    className={`filter-color ${
+                    className={
                       selectedColor === color
-                        ? "active"
-                        : ""
-                    }`}
+                        ? "filter-color active"
+                        : "filter-color"
+                    }
                     style={{
                       backgroundColor: color,
                     }}
@@ -579,14 +578,12 @@ function Shop() {
                       )
                     }
                   />
-
                 )
               )}
 
             </div>
 
           </div>
-
 
           {/* PRICES */}
 
@@ -600,7 +597,6 @@ function Shop() {
 
               {priceFilters.map(
                 (price) => (
-
                   <button
                     type="button"
                     key={price}
@@ -619,14 +615,12 @@ function Shop() {
                   >
                     {price}
                   </button>
-
                 )
               )}
 
             </div>
 
           </div>
-
 
           {/* BRANDS */}
 
@@ -650,7 +644,6 @@ function Shop() {
 
           </div>
 
-
           {/* COLLECTIONS */}
 
           <div className="filter-section">
@@ -671,7 +664,6 @@ function Shop() {
 
               {collections.map(
                 (collection) => (
-
                   <button
                     type="button"
                     key={collection}
@@ -690,14 +682,12 @@ function Shop() {
                   >
                     {collection}
                   </button>
-
                 )
               )}
 
             </div>
 
           </div>
-
 
           {/* TAGS */}
 
@@ -711,7 +701,6 @@ function Shop() {
 
               {tags.map(
                 (tag) => (
-
                   <button
                     type="button"
                     key={tag}
@@ -730,7 +719,6 @@ function Shop() {
                   >
                     {tag}
                   </button>
-
                 )
               )}
 
@@ -740,8 +728,9 @@ function Shop() {
 
         </aside>
 
-
-        {/* PRODUCTS */}
+        {/* =================================================
+            PRODUCTS
+        ================================================= */}
 
         <div className="shop-products">
 
@@ -760,7 +749,6 @@ function Shop() {
               </p>
 
             </div>
-
 
             {/* VIEW CONTROLS */}
 
@@ -781,7 +769,6 @@ function Shop() {
                 <FaTh />
               </button>
 
-
               <button
                 type="button"
                 className={
@@ -796,7 +783,6 @@ function Shop() {
               >
                 <FaList />
               </button>
-
 
               <button
                 type="button"
@@ -817,7 +803,6 @@ function Shop() {
 
           </div>
 
-
           {/* PRODUCT GRID */}
 
           <div
@@ -826,141 +811,141 @@ function Shop() {
 
             {filteredProducts.length > 0 ? (
 
-              filteredProducts.map(
-                (product) => {
+              filteredProducts.map((product) => {
 
-                  const selectedVariant =
-                    selectedProductColors[
-                      product.id
-                    ] ?? 0;
+                const selectedVariant =
+                  selectedProductColors[product.id] ?? 0;
 
-                  return (
+                const isFavorite =
+                  favoriteProducts.includes(product.id);
 
-                    <article
-                      className="shop-product-card"
-                      key={product.id}
-                    >
+                return (
 
-                      {/* PRODUCT IMAGE */}
+                  <article
+                    className="shop-product-card"
+                    key={product.id}
+                  >
 
-                      <div className="product-image-wrapper">
+                    {/* PRODUCT IMAGE */}
 
-                        <Link
-                          to={`/product/${product.id}`}
-                          className="product-image-link"
-                        >
+                    <div className="product-image-wrapper">
 
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            className="product-image"
-                          />
+                      <Link
+                        to={`/product/${product.id}`}
+                        className="product-image-link"
+                      >
 
-                        </Link>
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="product-image"
+                        />
 
+                      </Link>
 
-                        {/* HEART */}
+                      {/* HEART */}
 
-                        <button
-                          type="button"
-                          className="product-heart"
-                          aria-label="Add to wishlist"
-                        >
-                          <FaHeart />
-                        </button>
+                      <button
+                        type="button"
+                        className={
+                          isFavorite
+                            ? "product-heart favorite-active"
+                            : "product-heart"
+                        }
+                        aria-label="Add to wishlist"
+                        onClick={() =>
+                          toggleFavorite(product.id)
+                        }
+                      >
+                        <FaHeart />
+                      </button>
 
-                      </div>
+                    </div>
 
+                    {/* PRODUCT INFORMATION */}
 
-                      {/* PRODUCT INFORMATION */}
+                    <div className="product-info">
 
-                      <div className="product-info">
+                      {/* PRODUCT NAME */}
 
-                        {/* PRODUCT NAME */}
+                      <Link
+                        to={`/product/${product.id}`}
+                        className="product-name-link"
+                      >
+                        <h3>
+                          {product.name}
+                        </h3>
+                      </Link>
 
-                        <Link
-                          to={`/product/${product.id}`}
-                          className="product-name-link"
-                        >
+                      {/* RATING */}
 
-                          <h3>
-                            {product.name}
-                          </h3>
+                      <div className="product-rating">
 
-                        </Link>
-
-
-                        {/* RATING */}
-
-                        <div className="product-rating">
-
-                          <FaStar />
-                          <FaStar />
-                          <FaStar />
-                          <FaStar />
-                          <FaStar />
-
-                        </div>
-
-
-                        {/* PRICE */}
-
-                        <div className="product-price">
-
-                          <span>
-                            {product.price}
-                          </span>
-
-                          {product.oldPrice && (
-
-                            <del>
-                              {product.oldPrice}
-                            </del>
-
-                          )}
-
-                        </div>
-
-
-                        {/* COLORS */}
-
-                        <div className="product-colors">
-
-                          {product.colors.map(
-                            (color, colorIndex) => (
-
-                              <button
-                                type="button"
-                                key={`${product.id}-${colorIndex}`}
-                                aria-label={`Choose color ${colorIndex + 1}`}
-                                className={`product-color ${
-                                  selectedVariant === colorIndex
-                                    ? "selected"
-                                    : ""
-                                }`}
-                                style={{
-                                  backgroundColor: color,
-                                }}
-                                onClick={() =>
-                                  handleProductColor(
-                                    product.id,
-                                    colorIndex
-                                  )
-                                }
-                              />
-
-                            )
-                          )}
-
-                        </div>
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
 
                       </div>
 
-                    </article>
+                      {/* PRICE */}
 
-                  );
-                }
-              )
+                      <div className="product-price">
+
+                        <span>
+                          {product.price}
+                        </span>
+
+                        {product.oldPrice && (
+                          <del>
+                            {product.oldPrice}
+                          </del>
+                        )}
+
+                      </div>
+
+                      {/* COLORS */}
+
+                      <div className="product-colors">
+
+                        {product.colors.map(
+                          (color, colorIndex) => (
+
+                            <button
+                              type="button"
+                              key={`${product.id}-${colorIndex}`}
+                              aria-label={`Choose color ${
+                                colorIndex + 1
+                              }`}
+                              className={
+                                selectedVariant === colorIndex
+                                  ? "product-color selected"
+                                  : "product-color"
+                              }
+                              style={{
+                                backgroundColor: color,
+                              }}
+                              onClick={() =>
+                                handleProductColor(
+                                  product.id,
+                                  colorIndex
+                                )
+                              }
+                            />
+
+                          )
+                        )}
+
+                      </div>
+
+                    </div>
+
+                  </article>
+
+                );
+
+              })
 
             ) : (
 
@@ -986,7 +971,6 @@ function Shop() {
             )}
 
           </div>
-
 
           {/* PAGINATION */}
 
@@ -1025,10 +1009,9 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           PEAKY BLINDERS
-      ===================================================== */}
+      ================================================= */}
 
       <section className="peaky-section">
 
@@ -1040,16 +1023,13 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           FEATURES
-      ===================================================== */}
+      ================================================= */}
 
       <section className="features-section">
 
         <div className="features-row">
-
-          {/* HIGH QUALITY */}
 
           <div className="feature-box">
 
@@ -1069,9 +1049,6 @@ function Shop() {
 
           </div>
 
-
-          {/* WARRANTY */}
-
           <div className="feature-box">
 
             <FaShieldAlt className="feature-icon" />
@@ -1090,9 +1067,6 @@ function Shop() {
 
           </div>
 
-
-          {/* SHIPPING */}
-
           <div className="feature-box">
 
             <FaShippingFast className="feature-icon" />
@@ -1110,9 +1084,6 @@ function Shop() {
             </div>
 
           </div>
-
-
-          {/* SUPPORT */}
 
           <div className="feature-box">
 
@@ -1136,10 +1107,9 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           INSTAGRAM
-      ===================================================== */}
+      ================================================= */}
 
       <section className="instagram">
 
@@ -1159,7 +1129,6 @@ function Shop() {
             </p>
 
           </div>
-
 
           <div className="instagram-gallery">
 
@@ -1204,10 +1173,9 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           NEWSLETTER
-      ===================================================== */}
+      ================================================= */}
 
       <section className="newsletter">
 
@@ -1227,7 +1195,6 @@ function Shop() {
 
             </div>
 
-
             {/* NEWSLETTER CONTENT */}
 
             <div className="col-12 col-md-6 order-1 order-md-2">
@@ -1245,8 +1212,12 @@ function Shop() {
                   sollicitudin aliquam sem.
                 </p>
 
-
-                <form className="newsletter-form">
+                <form
+                  className="newsletter-form"
+                  onSubmit={(event) =>
+                    event.preventDefault()
+                  }
+                >
 
                   <input
                     type="email"
@@ -1262,7 +1233,6 @@ function Shop() {
               </div>
 
             </div>
-
 
             {/* RIGHT IMAGE */}
 
@@ -1282,10 +1252,9 @@ function Shop() {
 
       </section>
 
-
-      {/* =====================================================
+      {/* =================================================
           FOOTER
-      ===================================================== */}
+      ================================================= */}
 
       <footer className="fasco-footer">
 
@@ -1326,7 +1295,6 @@ function Shop() {
             </nav>
 
           </div>
-
 
           <div className="footer-bottom">
 
